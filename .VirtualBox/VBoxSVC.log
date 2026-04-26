@@ -1,0 +1,283 @@
+00:00:00.011774 main     VirtualBox COM Server 7.1.6 r167084 win.amd64 (Jan 21 2025 14:13:52) release log
+00:00:00.011788 main     Log opened 2025-03-21T03:08:00.911620500Z
+00:00:00.011790 main     Build Type: release
+00:00:00.011811 main     OS Product: Windows 11
+00:00:00.011815 main     OS Release: 10.0.26100
+00:00:00.011817 main     OS Service Pack: 
+00:00:00.227608 main     DMI Product Name: 81MU
+00:00:00.267039 main     DMI Product Version: Lenovo IdeaPad S145-14IWL
+00:00:00.267058 main     Firmware type: UEFI
+00:00:00.268393 main     Secure Boot: Disabled
+00:00:00.268429 main     Host RAM: 12167MB (11.8GB) total, 4773MB (4.6GB) available
+00:00:00.268446 main     Executable: C:\Program Files\Oracle\VirtualBox\VBoxSVC.exe
+00:00:00.268448 main     Process ID: 9204
+00:00:00.268450 main     Package type: WINDOWS_64BITS_GENERIC
+00:00:00.268457 main     Windows Features:
+00:00:00.268459 main       Core Isolation (Memory Integrity): Not supported
+00:00:00.505232          VirtualBox: object creation starts
+00:00:00.505890          Home directory: 'C:\Users\lenovo\.VirtualBox'
+00:00:00.506346          Installed Drivers:
+00:00:00.603767          Loading settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:00.607354          usbLibGetDevices: Starting USB device enumeration
+00:00:00.617434          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&3756e0b3&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 7
+00:00:00.617555          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&3756e0b3&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 10
+00:00:00.621262          usbLibGetDevices: Found 4 USB devices, 0 captured
+00:00:00.621337          USB: Unknown USB device detected (idVendor: 0x0bda, idProduct: 0xc024)
+00:00:00.621408          USB: Unknown USB device detected (idVendor: 0x13d3, idProduct: 0x5a08)
+00:00:00.689921          HostDnsMonitor: initializing
+00:00:00.702665          HostDnsMonitor: updating information
+00:00:00.702700          HostDnsMonitor: old information
+00:00:00.702701            no server entries
+00:00:00.702703            no domain set
+00:00:00.702703            no search string entries
+00:00:00.702704          HostDnsMonitor: new information
+00:00:00.702705            server 1: 100.127.255.165
+00:00:00.702706            server 2: 100.127.255.73
+00:00:00.702707            no domain set
+00:00:00.702708            no search string entries
+00:00:00.846197          VD: VDInit finished with VINF_SUCCESS
+00:00:00.848827          Platform architecture set to 'x86'
+00:00:00.866406          Loading settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Centos.vbox" with version "1.19-windows"
+00:00:00.866965          Platform architecture set to 'x86'
+00:00:00.867517          Platform architecture set to 'x86'
+00:00:00.885262          Loading settings file "C:\Users\lenovo\VirtualBox VMs\ubuntu\ubuntu.vbox" with version "1.19-windows"
+00:00:00.885590          Platform architecture set to 'x86'
+00:00:00.886732          VirtualBox: object created
+00:00:01.081435          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:01.084162          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:00:01.084534          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:01.087649          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:00:01.087905          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:01.090821          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:00:02.202259          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:02.405042          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:00:21.644854          Launched VM: 1429533792 pid: 3280 (0xcd0) frontend: GUI/Qt name: ubuntu
+00:00:21.741027          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:21.786059          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:00:31.701464          Platform architecture set to 'x86'
+00:00:31.975737          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:31.982789          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:00:33.364675          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={70401eef-c8e9-466b-9660-45cb3e9979e4} aComponent={ExtPackManagerWrap} aText={No extension pack by the name 'Oracle VirtualBox Extension Pack' was found}, preserve=false aResultDetail=0
+00:00:33.456810          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:39.041004          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:39.059324          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={The machine is not mutable or saved (state is Starting)}, preserve=false aResultDetail=0
+00:00:39.067721          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:39.098747          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Starting)}, preserve=false aResultDetail=0
+00:00:39.126085          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={The machine is not mutable or saved (state is Starting)}, preserve=false aResultDetail=0
+00:00:39.130960          Saving settings file "C:\Users\lenovo\VirtualBox VMs\ubuntu\ubuntu.vbox" with version "1.19-windows"
+00:00:39.135449          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\ubuntu\ubuntu.vbox"
+00:00:39.176314          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:39.182345          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Starting)}, preserve=false aResultDetail=0
+00:00:40.706497          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={7d510820-a678-4730-a862-818dcd3fbed0} aComponent={MediumWrap} aText={Property 'CRYPT/KeyId' does not exist}, preserve=false aResultDetail=0
+00:00:40.707410          HostDnsMonitorProxy::GetDomainName: no domain set
+00:00:40.707501          HostDnsMonitorProxy::GetNameServers:
+00:00:40.707521            name server 1: 100.127.255.165
+00:00:40.707533            name server 2: 100.127.255.73
+00:00:40.707630          HostDnsMonitorProxy::GetSearchStrings:
+00:00:40.707643            no search string entries
+00:00:40.747400          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:40.845481          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:40.934902          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:43.299457          Saving settings file "C:\Users\lenovo\VirtualBox VMs\ubuntu\ubuntu.vbox" with version "1.19-windows"
+00:00:43.306801          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\ubuntu\ubuntu.vbox"
+00:00:43.333365          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:43.421144          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:50.167979          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:50.185660          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Paused)}, preserve=false aResultDetail=0
+00:00:50.189987          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:51.701273          Saving settings file "C:\Users\lenovo\VirtualBox VMs\ubuntu\ubuntu.vbox" with version "1.19-windows"
+00:00:51.704629          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\ubuntu\ubuntu.vbox"
+00:00:51.714211          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:51.762141          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:51.767606          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:51.775094          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:00:51.785213          ERROR [COM]: aRC=E_INVALIDARG (0x80070057) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={Properties with TRANSIENT or TRANSRESET flag cannot be set or modified if VM is not running}, preserve=false aResultDetail=0
+00:00:53.351546          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:53.410689          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:00:56.416895          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:56.421395          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:00:56.421915          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:56.425825          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:00:56.433724 DeleteVM Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:56.438318 DeleteVM Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:00:56.457651          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:56.461774          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:00:56.464662          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={d644ad1e-c501-4fc7-9ab6-aa6d763bc540} aComponent={VirtualBoxWrap} aText={Could not find a registered machine with UUID {f10fb3f8-e446-4def-9672-7d61b89021cd}}, preserve=false aResultDetail=0
+00:00:56.475259          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={d644ad1e-c501-4fc7-9ab6-aa6d763bc540} aComponent={VirtualBoxWrap} aText={Could not find a registered machine with UUID {f10fb3f8-e446-4def-9672-7d61b89021cd}}, preserve=false aResultDetail=0
+00:00:56.506033          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:56.521222          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:02:15.436435 createBase Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:02:15.440036 createBase Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:02:15.451272          Platform architecture set to 'x86'
+00:02:15.451741          Platform architecture set to 'x86'
+00:02:15.451793          Platform architecture set to 'x86'
+00:02:15.453213          Platform architecture set to 'x86'
+00:02:15.458654          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:02:15.463034          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:02:15.463526          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:02:15.470728          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:02:15.475826          Platform architecture set to 'x86'
+00:02:15.480374          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:02:15.488305          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:02:15.492285          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:02:15.498648          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:02:15.577580          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:02:15.583210          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:02:15.682097          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:02:15.708310          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:02:28.704594          Launched VM: 1465347504 pid: 14968 (0x3a78) frontend: GUI/Qt name: Ubuntu
+00:02:28.802869          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:02:28.843029          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:02:38.147196          Platform architecture set to 'x86'
+00:02:38.416486          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:02:38.422733          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:02:39.955981          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={70401eef-c8e9-466b-9660-45cb3e9979e4} aComponent={ExtPackManagerWrap} aText={No extension pack by the name 'Oracle VirtualBox Extension Pack' was found}, preserve=false aResultDetail=0
+00:02:40.072296          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:02:45.227921          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:02:45.238992          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:02:45.250534          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={The machine is not mutable or saved (state is Starting)}, preserve=false aResultDetail=0
+00:02:45.267655          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Starting)}, preserve=false aResultDetail=0
+00:02:45.299452          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={The machine is not mutable or saved (state is Starting)}, preserve=false aResultDetail=0
+00:02:45.302614          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:02:45.304876          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:02:45.326168          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:02:45.332949          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Starting)}, preserve=false aResultDetail=0
+00:02:46.482150          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={7d510820-a678-4730-a862-818dcd3fbed0} aComponent={MediumWrap} aText={Property 'CRYPT/KeyId' does not exist}, preserve=false aResultDetail=0
+00:02:46.483895          HostDnsMonitorProxy::GetDomainName: no domain set
+00:02:46.484023          HostDnsMonitorProxy::GetNameServers:
+00:02:46.484042            name server 1: 100.127.255.165
+00:02:46.484050            name server 2: 100.127.255.73
+00:02:46.484135          HostDnsMonitorProxy::GetSearchStrings:
+00:02:46.484146            no search string entries
+00:02:46.524217          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:02:46.593864          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:02:46.672982          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:02:49.362704          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:02:49.370904          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:02:49.509615          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:02:49.635979          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:03:09.174945          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:03:09.178530          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:03:10.300821          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:03:10.304422          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:03:20.424477          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:03:20.443017          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:03:20.472090          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:03:20.503004          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:03:23.316164          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:03:23.325856          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:03:23.359210          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:03:23.392194          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:04:08.570044          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:08.587640          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:04:08.588889          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Paused)}, preserve=false aResultDetail=0
+00:04:11.232162          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:04:11.235349          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:04:11.260362          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:11.284250          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:04:11.311273          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:11.339407          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Saving)}, preserve=false aResultDetail=0
+00:04:11.365706          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:04:11.369410          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:04:11.379843          ERROR [COM]: aRC=VBOX_E_IPRT_ERROR (0x80bb0005) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={Saved screenshot thumbnail data is not available (VERR_NOT_SUPPORTED)}, preserve=false aResultDetail=-37
+00:04:11.381422 SaveState Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox" with version "1.19-windows"
+00:04:11.384490 SaveState Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Ubuntu\Ubuntu.vbox"
+00:04:11.445955          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:11.471242          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:04:11.477905          ERROR [COM]: aRC=E_INVALIDARG (0x80070057) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={Properties with TRANSIENT or TRANSRESET flag cannot be set or modified if VM is not running}, preserve=false aResultDetail=0
+00:04:11.512374          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Saved)}, preserve=false aResultDetail=0
+00:04:12.410548          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:12.444498          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Saved)}, preserve=false aResultDetail=0
+00:04:17.598060          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:04:17.612809          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:04:17.612919          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:04:17.615972          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:04:17.621659 DeleteVM Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:04:17.626020 DeleteVM Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:04:17.645336          Saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:04:17.650945          Finished saving settings file "C:\Users\lenovo\.VirtualBox\VirtualBox.xml"
+00:04:17.655807          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={d644ad1e-c501-4fc7-9ab6-aa6d763bc540} aComponent={VirtualBoxWrap} aText={Could not find a registered machine with UUID {27e92c11-966c-4601-b2a5-e745b86accbf}}, preserve=false aResultDetail=0
+00:04:17.659951          ERROR [COM]: aRC=VBOX_E_IPRT_ERROR (0x80bb0005) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={Saved screenshot thumbnail data is not available (VERR_PATH_NOT_FOUND)}, preserve=false aResultDetail=-103
+00:04:17.669667          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={d644ad1e-c501-4fc7-9ab6-aa6d763bc540} aComponent={VirtualBoxWrap} aText={Could not find a registered machine with UUID {27e92c11-966c-4601-b2a5-e745b86accbf}}, preserve=false aResultDetail=0
+00:04:17.673738          ERROR [COM]: aRC=VBOX_E_IPRT_ERROR (0x80bb0005) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={Saved screenshot thumbnail data is not available (VERR_PATH_NOT_FOUND)}, preserve=false aResultDetail=-103
+00:04:17.764296          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:17.824268          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:04:23.852570          Launched VM: 1466559760 pid: 7488 (0x1d40) frontend: GUI/Qt name: Centos
+00:04:23.966511          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:24.005391          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:04:32.743319          Platform architecture set to 'x86'
+00:04:33.089127          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:33.094291          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:04:34.462334          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={70401eef-c8e9-466b-9660-45cb3e9979e4} aComponent={ExtPackManagerWrap} aText={No extension pack by the name 'Oracle VirtualBox Extension Pack' was found}, preserve=false aResultDetail=0
+00:04:34.542780          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:04:39.774227          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:04:39.789713          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:39.799581          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={The machine is not mutable or saved (state is Starting)}, preserve=false aResultDetail=0
+00:04:39.827718          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Starting)}, preserve=false aResultDetail=0
+00:04:39.886654          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={The machine is not mutable or saved (state is Starting)}, preserve=false aResultDetail=0
+00:04:41.354044          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={7d510820-a678-4730-a862-818dcd3fbed0} aComponent={MediumWrap} aText={Property 'CRYPT/KeyId' does not exist}, preserve=false aResultDetail=0
+00:04:41.355186          HostDnsMonitorProxy::GetDomainName: no domain set
+00:04:41.355287          HostDnsMonitorProxy::GetNameServers:
+00:04:41.355301            name server 1: 100.127.255.165
+00:04:41.355309            name server 2: 100.127.255.73
+00:04:41.355399          HostDnsMonitorProxy::GetSearchStrings:
+00:04:41.355412            no search string entries
+00:04:41.398914          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:04:41.451386          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:04:41.522549          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:08:52.144049          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:08:52.210379          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:08:52.241005          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Stopping)}, preserve=false aResultDetail=0
+00:08:52.250098          Saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Centos.vbox" with version "1.19-windows"
+00:08:52.254507          Finished saving settings file "C:\Users\lenovo\VirtualBox VMs\Centos\Centos.vbox"
+00:08:52.285735          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={bea3ef5c-de2f-4b74-aa3a-15d6249371a0} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:08:52.292438          ERROR [COM]: aRC=E_INVALIDARG (0x80070057) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={Properties with TRANSIENT or TRANSRESET flag cannot be set or modified if VM is not running}, preserve=false aResultDetail=0
+00:08:52.359773          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:08:52.410068          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:08:53.387496          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:08:53.455334          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:10:01.856317 dns-monitor HostDnsMonitor: updating information
+00:10:01.856383 dns-monitor HostDnsMonitor: unchanged
+00:52:32.165061 MainPower Host suspending: Paused 0 VMs
+00:55:22.504554 MainPower Host resumed: Resumed 0 VMs
+00:55:24.385088 dns-monitor HostDnsMonitor: updating information
+00:55:24.385171 dns-monitor HostDnsMonitor: old information
+00:55:24.385182 dns-monitor   server 1: 100.127.255.165
+00:55:24.385189 dns-monitor   server 2: 100.127.255.73
+00:55:24.385196 dns-monitor   no domain set
+00:55:24.385201 dns-monitor   no search string entries
+00:55:24.385207 dns-monitor HostDnsMonitor: new information
+00:55:24.385213 dns-monitor   no server entries
+00:55:24.385218 dns-monitor   no domain set
+00:55:24.385224 dns-monitor   no search string entries
+00:55:27.084011 dns-monitor HostDnsMonitor: updating information
+00:55:27.084053 dns-monitor HostDnsMonitor: old information
+00:55:27.084061 dns-monitor   no server entries
+00:55:27.084067 dns-monitor   no domain set
+00:55:27.084073 dns-monitor   no search string entries
+00:55:27.084078 dns-monitor HostDnsMonitor: new information
+00:55:27.084085 dns-monitor   server 1: 100.127.255.165
+00:55:27.084091 dns-monitor   server 2: 100.127.255.73
+00:55:27.084097 dns-monitor   no domain set
+00:55:27.084102 dns-monitor   no search string entries
+00:59:35.037360 USBPROXY usbLibGetDevices: Starting USB device enumeration
+00:59:35.104972 USBPROXY Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&3756e0b3&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 10
+00:59:35.105804 USBPROXY usbLibGetDevices: Found 3 USB devices, 0 captured
+00:59:35.927231 USBPROXY usbLibGetDevices: Starting USB device enumeration
+00:59:35.940315 USBPROXY Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&3756e0b3&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 10
+00:59:35.941041 USBPROXY usbLibGetDevices: Found 3 USB devices, 0 captured
+00:59:37.027701 USBPROXY usbLibGetDevices: Starting USB device enumeration
+00:59:37.038302 USBPROXY Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&3756e0b3&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 10
+00:59:37.038612 USBPROXY usbLibGetDevices: Found 4 USB devices, 0 captured
+01:12:47.661361 dns-monitor HostDnsMonitor: updating information
+01:12:47.661424 dns-monitor HostDnsMonitor: unchanged
+01:19:17.992687 MainPower Host suspending: Paused 0 VMs
+02:35:30.323650 MainPower Host resumed: Resumed 0 VMs
+02:35:32.367738 dns-monitor HostDnsMonitor: updating information
+02:35:32.367772 dns-monitor HostDnsMonitor: unchanged
+03:22:53.962294 main     VirtualBox: object deletion starts
+03:22:53.962812 main     ERROR [COM]: aRC=VBOX_E_OBJECT_IN_USE (0x80bb000c) aIID={7d510820-a678-4730-a862-818dcd3fbed0} aComponent={MediumWrap} aText={Medium 'C:\Users\lenovo\VirtualBox VMs\Centos\Centos.vdi' cannot be closed because it is still attached to 1 virtual machines}, preserve=false aResultDetail=0
+03:22:53.968588 main     HostDnsMonitor: shutting down ...
+03:22:53.968779 main     HostDnsMonitor: shut down
+03:22:53.976161 Watcher  ERROR [COM]: aRC=E_ACCESSDENIED (0x80070005) aIID={d644ad1e-c501-4fc7-9ab6-aa6d763bc540} aComponent={VirtualBoxWrap} aText={The object is not ready}, preserve=false aResultDetail=0
+03:22:53.976596 main     VirtualBox: object deleted

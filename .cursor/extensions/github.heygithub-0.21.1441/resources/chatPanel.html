@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copilot Voice</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        .bottom-bar {
+            display: flex;
+            align-items: center;
+            padding: 0 1em 0.5em;
+        }
+
+        .toggles {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .toggle {
+            position: relative;
+            display: inline-block;
+            margin-right: 0.3em;
+            cursor: pointer;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            transition: background 0.25s;
+            width: 2.3em;
+            height: 2.3em;
+            vertical-align: middle;
+            transition: background 0.25s;
+            display: flex;
+            padding: 0.5em;
+            background: var(--vscode-input-background);
+            color: var(--vscode-disabledForeground);
+            border: 1px solid var(--vscode-input-border);
+            border-radius: 100%;
+        }
+
+
+        .toggle-checkbox:checked+.toggle-switch {
+            color: var(--vscode-inputOption-activeForeground);
+        }
+
+        .toggle-checkbox:checked+.toggle-switch:before {
+            left: 2em;
+        }
+
+        .toggle-checkbox:not(:checked)+.toggle-switch:before {
+            content: "";
+            position: absolute;
+            top: 0.44em;
+            right: 0.44em;
+            bottom: 0.44em;
+            left: 0.44em;
+            /* diagonal slash */
+            background: linear-gradient(-45deg,
+                    transparent 50%,
+                    var(--vscode-inputOption-activeForeground) 50%,
+                    var(--vscode-inputOption-activeForeground) 53%,
+                    transparent 53%);
+        }
+
+        .toggle-checkbox {
+            position: absolute;
+            visibility: hidden;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            appearance: none;
+        }
+
+        .toggle-label {
+            position: absolute;
+            top: -0.3em;
+            left: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.25s;
+            background: var(--vscode-input-background);
+            color: var(--vscode-inputOption-activeForeground);
+            border: 1px solid var(--vscode-input-border);
+            border-radius: 0.2em;
+            padding: 0.4em 1em;
+            font-size: 0.8em;
+            opacity: 0;
+            line-height: 1.2em;
+            white-space: nowrap;
+            transform: translateY(-100%);
+            pointer-events: none;
+        }
+
+        .toggle:hover .toggle-label,
+        .toggle:focus-within .toggle-label {
+            opacity: 1;
+        }
+
+        body {
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .feedback {
+            position: absolute;
+            top: 0;
+            right: 0;
+            transform: translate(0, -90%);
+            transition: transform 0.25s, opacity 0.25s;
+            opacity: 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .message:hover .feedback,
+        .feedback:focus-within {
+            transform: translate(0, -100%);
+            opacity: 1;
+        }
+
+        .feedbackButton {
+            border: none;
+            padding: 0.3em 0.5em;
+            background-color: inherit;
+            cursor: pointer;
+        }
+
+        .feedbackButton:hover {
+            background: var(--vscode-input-background);
+        }
+
+        div.chatPanel {
+            flex: 1;
+            width: 100%;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding: 2em 1em 0 1em;
+            margin: 1em 0 0.3em;
+        }
+
+        div.chatInputPanel {
+            width: 100%;
+            overflow-y: hidden;
+            overflow-x: hidden;
+        }
+
+        div.chatState {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding-top: 5px;
+            text-align: center;
+            padding: 0.3em 2em;
+            color: var(--vscode-editorHint-foreground, grey);
+        }
+
+        .message {
+            position: relative;
+        }
+
+        div.user {
+            float: right;
+            margin-left: auto;
+            text-align: right;
+            margin-top: 0.3em;
+            padding: 0.5em 1em;
+            max-width: 30em;
+            clear: both;
+            position: relative;
+            -webkit-border-radius: 1em;
+            -moz-border-radius: 1em;
+            -o-border-radius: 1em;
+            -ms-border-radius: 1em;
+            border-radius: 1em;
+            background-color: var(--vscode-editorInfo-foreground, #07D);
+            color: var(--vscode-editor-background);
+        }
+
+        div.user:before {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            right: -7px;
+            background-color: inherit;
+            width: 12px;
+            height: 18px;
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' viewBox='0 0 12 18'%3E%3Cpath fill='black' d='M 0 0.04 Q 1.67 13.08 10.63 16.69 3.32 18.89 0 14.79'/%3E%3C/svg%3E");
+        }
+
+        div.username.ack:after {
+            content: "✓";
+            position: absolute;
+            top: 0.2em;
+            font-size: 0.8em;
+            margin-left: 0.3em;
+            font-weight: 500;
+            color: var(--vscode-editorInfo-foreground, #07D);
+        }
+
+        div.copilot {
+            float: left;
+            margin-right: auto;
+            margin-top: 0.3em;
+            padding: 0.5em 1em;
+            max-width: 30em;
+            clear: both;
+            position: relative;
+            -webkit-border-radius: 1em;
+            -moz-border-radius: 1em;
+            -o-border-radius: 1em;
+            -ms-border-radius: 1em;
+            border-radius: 1em;
+            background-color: var(--vscode-dropdown-background, #ffffff);
+            color: var(--vscode-dropdown-foreground);
+        }
+
+        div.copilot:before {
+            content: "";
+            position: absolute;
+            bottom: -1px;
+            left: -7px;
+            background-color: inherit;
+            width: 12px;
+            height: 18px;
+            -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='18' viewBox='0 0 12 18'%3E%3Cpath fill='black' d='M12 0.04Q11.33 13.08 1.33 16.69 8.77 18.89 12 14.79'/%3E%3C/svg%3E");
+        }
+
+        div.copilotname {
+            float: left;
+            margin-right: auto;
+            text-align: left;
+            clear: both;
+            position: relative;
+            color: var(--vscode-editorHint-foreground, grey);
+            font-size: smaller;
+            margin: 0.3em 1.1em;
+        }
+
+        div.username {
+            float: right;
+            margin-left: auto;
+            text-align: right;
+            clear: both;
+            position: relative;
+            color: var(--vscode-editorHint-foreground, grey);
+            font-size: smaller;
+            margin: 0.3em 1.1em;
+        }
+
+        input.chatInput {
+            border: 1px solid var(--vscode-input-border);
+            padding: 0.5em 0.8em;
+            width: 100%;
+            background: var(--vscode-input-background);
+            color: var(--vscode-inputOption-activeForeground);
+            border-radius: 1em;
+        }
+
+        input.chatInput:focus {
+            outline: none;
+        }
+
+        input.chatInput::placeholder {
+            color: var(--vscode-input-placeholderForeground);
+        }
+
+        pre {
+            overflow-x: auto
+        }
+
+        .indicator-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2.3em 0;
+            min-width: 10em;
+        }
+
+        .iw__overlay {
+            position: relative;
+            width: 5em;
+            height: 5em;
+            top: 10px;
+            --iw-main: var(--vscode-panel-background, #ffffff);
+        }
+
+        .listening-pulse {
+            position: absolute;
+            top: -60%;
+            right: -60%;
+            bottom: -60%;
+            left: -60%;
+            pointer-events: none;
+            opacity: 0;
+        }
+
+        .indicator-wrapper.listening .listening-pulse {
+            opacity: 1;
+        }
+
+        .iw__overlay-logo {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+        }
+
+        .iw__overlay-mark {
+            position: absolute;
+            inset: 5%;
+            z-index: 100;
+        }
+
+        .iw__overlay-headphones {
+            position: absolute;
+            left: -17%;
+            top: -5%;
+            right: -17%;
+            opacity: 0;
+            transition: all 0.3s ease-out;
+            transform: translateY(-10%);
+            z-index: 150;
+        }
+
+        .indicator-wrapper.listening .iw__overlay-headphones {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .iw__overlay-active-mode {
+            position: absolute;
+            inset: -50%;
+            mix-blend-mode: overlay;
+            z-index: 100;
+        }
+
+
+        .indicator-wrapper.listening .iw__overlay-active-mode>svg {
+            stroke: url(#grad1);
+        }
+
+        .iw__overlay-active-mode #mask>circle {
+            r: 0%;
+            transition: all 1s ease-out;
+        }
+
+        .indicator-wrapper.active-mode .iw__overlay-active-mode #mask>circle {
+            r: 150%;
+        }
+
+        .indicator-wrapper.listening .iw__overlay-mark {
+            stroke: url(#grad1);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulseOpacity {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+        @keyframes shake {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            20% {
+                transform: rotate(5deg);
+            }
+
+            40% {
+                transform: rotate(-5deg);
+            }
+
+            60% {
+                transform: rotate(5deg);
+            }
+
+            80% {
+                transform: rotate(-5deg);
+            }
+
+            100% {
+                transform: rotate(0deg);
+            }
+        }
+
+        .indicator-wrapper.error .iw__overlay-logo {
+            animation: shake 0.3s ease-out;
+        }
+
+
+        .iw__overlay-gradient {
+            position: absolute;
+            inset: -36%;
+            background-color: rgba(51, 157, 155, 1);
+            background:
+                radial-gradient(at 97% 97%, #0046C3 0, transparent 27%),
+                radial-gradient(at 21% 86%, #00BCF0 0, transparent 52%),
+                radial-gradient(at 63% 9%, #F2008A 0, transparent 50%),
+                radial-gradient(at 34% 44%, #4849D9 0, transparent 54%),
+                radial-gradient(at 92% 94%, #00D5FF 0, transparent 100%),
+                radial-gradient(at 89% 15%, #38AF3B 0, transparent 50%),
+                radial-gradient(at 41% 20%, #FCD700 0, transparent 90%),
+                radial-gradient(at 69% 78%, #FF8222 0, transparent 60%);
+            z-index: 50;
+            border-radius: 100%;
+            -webkit-mask-image: -webkit-gradient(radial, 50% 50%, 32, 50% 50%, 51, from(rgba(0, 0, 0, 1)), to(rgba(0, 0, 0, 0)))
+        }
+
+        .iw__overlay-gradient-2 {
+            background:
+                radial-gradient(at 97% 97%, #0046C3 0, transparent 27%),
+                radial-gradient(at 4% 83%, #00e1eb 0, transparent 52%),
+                radial-gradient(at 73% 19%, #F2008A 0, transparent 50%),
+                radial-gradient(at 34% 36%, #0103ff 0, transparent 54%),
+                radial-gradient(at 92% 74%, #ff5b00 0, transparent 60%),
+                radial-gradient(at 99% 15%, #00f806 0, transparent 50%),
+                radial-gradient(at 11% 0%, #ffe860 0, transparent 60%),
+                radial-gradient(at 109% 88%, #ff8600 0, transparent 60%);
+            mix-blend-mode: overlay;
+            transform: rotate(78deg);
+            opacity: 0.4;
+        }
+
+        .indicator-wrapper.loading .iw__overlay-gradient {
+            background: var(--vscode-tab-unfocusedInactiveForeground, #85899a);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .indicator-wrapper.error .iw__overlay-gradient {
+            background: radial-gradient(at 50% 50%, var(--vscode-errorForeground, #85899a) 0, transparent 107%);
+        }
+
+        .indicator-wrapper.thinking .iw__overlay-gradient-1 {
+            animation: thinking 3s linear infinite;
+        }
+
+        @keyframes thinking {
+            from {
+                transform: scale(1) rotate(0deg);
+            }
+
+            to {
+                transform: scale(1.06) rotate(360deg);
+            }
+        }
+
+        .iw__overlay-gradient-fill {
+            display: block;
+        }
+
+        .iw__status {
+            position: absolute;
+            bottom: 10%;
+            right: 3%;
+            background: var(--iw-main, #fff);
+            height: 30%;
+            width: 30%;
+            border-radius: 100%;
+            border: 1px solid #ccc;
+            transform-origin: center center;
+            opacity: 0;
+            transform: scale(0);
+            transition: all 0.3s ease-out;
+            z-index: 100;
+        }
+
+        .indicator-wrapper.listening .iw__status,
+        .indicator-wrapper.thinking .iw__status {
+            opacity: 1;
+            transform: scale(1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="indicator-wrapper loading">
+        <div class="iw__overlay">
+            <svg class="listening-pulse" viewBox="0 0 100 100">
+                <defs>
+                    <radialGradient id="iw__pulse-gradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                        <stop offset="80%" stop-color="#4582BA" stop-opacity="0" />
+                        <stop offset="100%" stop-color="#4582BA" stop-opacity="0.08" />
+                    </radialGradient>
+                </defs>
+                <circle cx="50" cy="50" r="40" fill="url(#iw__pulse-gradient)">
+                    <animate begin="-1.6s" attributeName="r" from="30" to="40" dur="2s" repeatCount="indefinite" />
+                    <animate begin="-1.6s" attributeName="opacity" values="0;0;1;1;0" dur="2s"
+                        repeatCount="indefinite" />
+                </circle>
+                <circle cx="50" cy="50" r="40" fill="url(#iw__pulse-gradient)">
+                    <animate attributeName="r" from="40" to="50" dur="2s" repeatCount="indefinite" />
+                    <animate attributeName="opacity" values="0;0;1;1;0" dur="2s" repeatCount="indefinite" />
+                </circle>
+            </svg>
+            <div class="iw__overlay-active-mode">
+                <svg width="100%" viewBox="-5 3 169 168" fill="none" stroke="var(--vscode-editorInfo-foreground, #fff)"
+                    stroke-width="1">
+                    <defs>
+                        <radialGradient id="grad1" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"
+                            gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="var(--vscode-editorInfo-foreground, #1FC5CF)" />
+                            <stop offset="60%" stop-color="var(--vscode-editorInfo-foreground, #1FC5CF)" />
+                            <stop offset="100%" stop-color="var(--iw-main, #fff)" />
+                            <animate attributeName="r" values="0;120;0" dur="2s" repeatCount="indefinite" />
+                        </radialGradient>
+                        <mask id="mask">
+                            <radialGradient id="grad2" cx="50%" cy="50%" r="50%" fx="50%" fy="50%"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#fff" />
+                                <stop offset="60%" stop-color="#fff" />
+                                <stop offset="100%" stop-color="#000" />
+                            </radialGradient>
+                            <circle cx="50%" cy="50%" fill="url(#grad2)" />
+                            <g fill="#000" stroke="none">
+                                <circle cx="69.3672" cy="28.6299" r="2.20781" />
+                                <circle cx="131.363" cy="26.1221" r="2.20781" />
+                                <circle cx="69.082" cy="7.05933" r="2.20781" />
+                                <circle cx="142.293" cy="80.2339" r="2.20781" />
+                                <circle cx="57.2266" cy="40.4111" r="2.20781" />
+                                <circle cx="31.1133" cy="110.157" r="2.20781" />
+                                <circle cx="5.9375" cy="92.239" r="2.20781" />
+                                <circle cx="22.1523" cy="21.0151" r="2.20781" />
+                                <circle cx="137.277" cy="121.087" r="2.20781" />
+                                <circle cx="5.9375" cy="60.8826" r="2.20781" />
+                                <circle cx="152.148" cy="121.087" r="2.20781" />
+                                <circle cx="160.941" cy="39.5088" r="2.20781" />
+                            </g>
+                        </mask>
+                    </defs>
+                    <g mask="url(#mask)">
+                        <path d=" M89.0742 53.2067V30.9884L97.1376 22.925V0.885986"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M101.512 57.7408L108.781 50.4711V27.8237L118.008 18.5967"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M115.771 98.562H132.828L138.28 104.014" vector-effect="non-scaling-stroke" />
+                        <path d="M47.548 66.1285L41.1183 59.6981H33.0096L23.084 49.7725"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M40.5607 92.1313H33.5704L26.5801 99.1217" vector-effect="non-scaling-stroke" />
+                        <path d="M56.4955 119.812L37.2044 139.104H30.773L26.7188 143.158"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M59.8516 55.5038L45.8711 41.5241V34.8135" vector-effect="non-scaling-stroke" />
+                        <path d="M115.213 76.474L120.246 71.4414H132.548" vector-effect="non-scaling-stroke" />
+                        <path d="M42.2361 77.8718H17.9119L10.9219 70.8818" vector-effect="non-scaling-stroke" />
+                        <path
+                            d="M108.785 63.7494L120.432 52.1025V36.1556L129.301 27.2859M116.669 80.234H143.905L153.401 70.7374H170.782"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M117.387 88.8347H137.813L152.865 103.886H161.465" vector-effect="non-scaling-stroke" />
+                        <path d="M110.578 108.544H126.346L138.53 120.729H152.148" vector-effect="non-scaling-stroke" />
+                        <path d="M104.844 115.712L122.762 133.63V150.114L131.183 158.536"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M44.9957 70.9165H32.8111L22.7772 60.8826H7.72656" vector-effect="non-scaling-stroke" />
+                        <path d="M78.6848 50.4148V38.5889L69.3672 29.2713V8.84497" vector-effect="non-scaling-stroke" />
+                        <path d="M67.5742 51.5651L57.0029 40.9933V27.5549L46.8789 17.4309"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M52.5227 59.8074L35.8587 43.1438V32.2136L24.6602 21.0151"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M40.6986 83.4592H25.2885L16.5087 92.2389H8.44531" vector-effect="non-scaling-stroke" />
+                        <path d="M41.7738 99.2271L31.7397 109.261H12.3887L0.5625 121.087"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M50.7316 113.92L38.7267 125.925H22.779L16.418 132.286"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M63.9919 123.596L45.5368 142.051V155.49L33.6211 167.405"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="69.3672" cy="28.6299" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="131.363" cy="26.1221" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="69.082" cy="7.05933" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="142.293" cy="80.2339" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="57.2266" cy="40.4111" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="31.1133" cy="110.157" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="5.9375" cy="92.239" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="22.1523" cy="21.0151" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="137.277" cy="121.087" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="5.9375" cy="60.8826" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="152.148" cy="121.087" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                        <path d="M113.445 71.8355L138.352 46.9291H153.582L159.943 40.5684"
+                            vector-effect="non-scaling-stroke" />
+                        <circle cx="160.941" cy="39.5088" r="2.20781" fill="var(--iw-main, #fff)"
+                            vector-effect="non-scaling-stroke" />
+                    </g>
+                </svg>
+
+            </div>
+            <div class="iw__overlay-logo">
+                <div class="iw__overlay-loading"></div>
+                <div class="iw__overlay-gradient iw__overlay-gradient-1"></div>
+                <div class="iw__overlay-gradient iw__overlay-gradient-2"></div>
+                <svg class="iw__overlay-mark" viewBox="8 8 90 60" stroke-linecap="round" stroke-linejoin="round"
+                    style="overflow: visible">
+                    <path transform="translate(6,11.5)" fill="var(--iw-main, #fff)" vector-effect="non-scaling-stroke" d="M38 46C40.2092 46 42 47.7909 42 50V58C42 60.2091 40.2092 62 38 62C35.7909 62 34 60.2091 34 58V50C34 47.7909 35.7909 46 38 46Z"/>
+                    <path transform="translate(6,11.5)" fill="var(--iw-main, #fff)" vector-effect="non-scaling-stroke" d="M62 50C62 47.7909 60.2092 46 58 46C55.7909 46 54 47.7909 54 50V58C54 60.2091 55.7909 62 58 62C60.2092 62 62 60.2091 62 58V50Z"/>
+                    <path transform="translate(6,11.5)" fill-rule="evenodd" clip-rule="evenodd" fill="var(--iw-main, #fff)" vector-effect="non-scaling-stroke" d="M25.0127 7.02444C31.0079 2.62796 39.1449 0 48 0C56.8551 0 64.9921 2.62796 70.9873 7.02444C74.6278 9.69416 77.54 13.074 79.2654 16.9435C80.8805 19.6876 81.3795 22.8839 81.2331 26.3408L85.1307 35.3667L85.4862 35.4378C88.2266 35.9859 90.6556 37.5565 92.28 39.8306L94.6962 43.2132C95.5442 44.4004 96 45.8229 96 47.2819L96 57C96 59.116 94.7622 60.9465 93.7422 62.1706C92.6204 63.5168 91.1953 64.7856 89.8741 65.8426C88.5353 66.9136 87.2098 67.8407 86.2266 68.4962C85.7326 68.8255 85.3192 69.0901 85.0262 69.2743C84.8796 69.3664 84.7628 69.4387 84.6808 69.489L84.6199 69.5262L84.5843 69.5478L84.5821 69.5492L84.5583 69.5643C84.5205 69.5882 84.4678 69.6213 84.4005 69.6629C84.2659 69.7463 84.0728 69.864 83.8241 70.0113C83.3268 70.3057 82.6063 70.7183 81.6852 71.2096C79.8444 72.1913 77.1945 73.4913 73.9172 74.7892C67.3813 77.3777 58.2452 80 48 80C37.7548 80 28.6188 77.3777 22.0829 74.7892C18.8055 73.4913 16.1557 72.1913 14.3148 71.2096C13.3937 70.7183 12.6732 70.3057 12.1759 70.0113C11.9272 69.864 11.7341 69.7463 11.5995 69.6629C11.5322 69.6213 11.4795 69.5882 11.4417 69.5643L11.4179 69.5492L11.4157 69.5478L11.3783 69.5251L11.3192 69.489C11.2372 69.4387 11.1204 69.3664 10.9738 69.2743C10.6809 69.0901 10.2674 68.8255 9.77342 68.4962C8.79029 67.8407 7.4647 66.9136 6.12593 65.8426C4.80471 64.7856 3.37968 63.5168 2.25784 62.1706C1.23781 60.9465 6.91443e-06 59.116 1.90738e-05 57L0 47.2819C-6.67543e-06 45.8229 0.45586 44.4004 1.30387 43.2132L3.72003 39.8306C5.34439 37.5565 7.77343 35.9859 10.5138 35.4378L10.8694 35.3667L14.7669 26.3409C14.6205 22.8839 15.1195 19.6874 16.7347 16.9432C18.4602 13.0739 21.3723 9.69409 25.0127 7.02444ZM16 38.6201L16.9825 36.3449C17.5709 37.4732 18.316 38.5076 19.2641 39.4104C22.431 42.4261 27.1005 43.2899 33.1782 42.7582C38.8356 42.2632 42.7997 39.958 45.2756 36.3008C45.3481 36.1937 45.4191 36.0857 45.4886 35.977C46.3255 35.9924 47.1635 36 48 36C48.8365 36 49.6745 35.9924 50.5114 35.977C50.5809 36.0857 50.6519 36.1937 50.7244 36.3008C53.2003 39.958 57.1644 42.2632 62.8218 42.7582C68.8995 43.2899 73.569 42.4261 76.7359 39.4104C77.684 38.5076 78.4291 37.4732 79.0176 36.3449L80 38.6201V65.2914C79.6744 65.4751 79.2939 65.6849 78.8617 65.9154C77.1869 66.8087 74.743 68.0087 71.7079 69.2108C65.6188 71.6223 57.2548 74 48 74C38.7452 74 30.3813 71.6223 24.2922 69.2108C21.257 68.0087 18.8131 66.8087 17.1383 65.9154C16.7061 65.6849 16.3257 65.4751 16 65.2914V38.6201ZM40.307 32.9372C39.6131 33.9622 38.6719 34.8771 37.3253 35.5651C36.1269 36.1775 34.6073 36.6102 32.6552 36.781C32.313 36.8109 31.9825 36.8352 31.6632 36.8542C26.8739 37.1383 24.6121 36.2178 23.4017 35.0652C23.3224 34.9898 23.245 34.9109 23.1693 34.8284C22.64 34.2512 22.1995 33.4988 21.8414 32.5135C21.3642 31.2004 21.0335 29.4736 20.8343 27.1967C20.4891 23.2512 21.1228 20.8131 22.5107 19.1209C23.9538 17.3614 26.6879 15.8184 31.8787 14.7928C36.9924 13.7824 39.4023 14.6347 40.5885 15.7743C41.8709 17.0065 42.7397 19.5054 42.5536 24.1114C42.4034 27.8299 41.7346 30.8285 40.307 32.9372ZM55.6929 32.9372C56.3868 33.9622 57.3281 34.8771 58.6747 35.5651C59.8731 36.1775 61.3927 36.6102 63.3448 36.781C68.8198 37.26 71.3072 36.2947 72.5983 35.0652C73.2325 34.4614 73.7494 33.6395 74.1586 32.5136C74.6358 31.2004 74.9664 29.4736 75.1656 27.1967C75.5108 23.2512 74.8772 20.8131 73.4893 19.1209C72.0462 17.3614 69.312 15.8184 64.1213 14.7928C59.0075 13.7824 56.5977 14.6347 55.4115 15.7743C54.129 17.0065 53.2603 19.5054 53.4463 24.1114C53.5965 27.8299 54.2654 30.8285 55.6929 32.9372ZM46.4235 26.9403C47.4586 26.6815 48.5415 26.6815 49.5765 26.9403L49.6362 26.9552C50.4399 27.1561 51.2543 26.6675 51.4552 25.8638C51.6562 25.0601 51.1675 24.2457 50.3638 24.0448L50.3041 24.0299C48.7913 23.6517 47.2087 23.6517 45.6959 24.0299L45.6362 24.0448C44.8325 24.2457 44.3439 25.0601 44.5448 25.8638C44.7457 26.6675 45.5601 27.1561 46.3638 26.9552L46.4235 26.9403Z"/>
+                </svg>
+                <svg class="iw__overlay-headphones" viewBox="0 0 110 61" fill="none">
+                    <path
+                        d="M7.32328 34.3454C3.83047 34.5285 1.30214 40.5109 1.67925 47.7066C2.05636 54.9023 5.19652 60.5942 8.68933 60.4111L13.1495 60.1774C13.9208 60.137 14.6443 59.7918 15.161 59.2179C15.6777 58.644 15.9454 57.8884 15.905 57.1174L14.8434 36.8613C14.803 36.09 14.4578 35.3665 13.8839 34.8498C13.31 34.333 12.5544 34.0654 11.7831 34.1058L7.32328 34.3454Z"
+                        fill="var(--iw-main, #fff)" />
+                    <path
+                        d="M103.504 34.2038C106.997 34.3868 109.526 40.3693 109.148 47.5649C108.771 54.7607 105.631 60.4525 102.138 60.2695L97.6783 60.0357C96.9069 59.9953 96.1835 59.6502 95.6667 59.0763C95.15 58.5024 94.8823 57.7467 94.9227 56.9758L95.9843 36.7197C96.0247 35.9483 96.3699 35.2249 96.9438 34.7081C97.5177 34.1914 98.2734 33.9237 99.0446 33.9642L103.504 34.2038Z"
+                        fill="var(--iw-main, #fff)" />
+                    <path
+                        d="M97.6406 47.2063C97.6406 22.7882 78.6713 2.99341 55.2715 2.99341C31.8717 2.99341 12.9023 22.7882 12.9023 47.2063"
+                        stroke="var(--iw-main, #fff)" stroke-width="2" />
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <div class="chatState" id="chatState"></div>
+    <div id="chatContent" class="chatPanel">#chatData</div>
+    <div class="chatState" id="dialogOptions"></div>
+    <div class="bottom-bar">
+        <div class="toggles">
+            <label class="toggle">
+                <input id="toggleMicrophone" class="toggle-checkbox" type="checkbox" checked>
+                <div class="toggle-switch">
+                    <svg width="100%" viewBox="0 0 20 28" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M3.65625 7.28064C3.65625 3.77789 6.49579 0.938354 9.99854 0.938354C13.5013 0.938354 16.3408 3.77789 16.3408 7.28064V13.6238C16.3408 17.1265 13.5013 19.9661 9.99854 19.9661C6.49579 19.9661 3.65625 17.1265 3.65625 13.6238V7.28064ZM9.99854 2.93835C7.60036 2.93835 5.65625 4.88246 5.65625 7.28064V7.39014H9.99805C10.5503 7.39014 10.998 7.83785 10.998 8.39014C10.998 8.94242 10.5503 9.39014 9.99805 9.39014H5.65625V11.2739H9.99805C10.5503 11.2739 10.998 11.7216 10.998 12.2739C10.998 12.8262 10.5503 13.2739 9.99805 13.2739H5.65625V13.6238C5.65625 16.022 7.60036 17.9661 9.99854 17.9661C12.3967 17.9661 14.3408 16.022 14.3408 13.6238V7.28064C14.3408 4.88246 12.3967 2.93835 9.99854 2.93835ZM1.09473 10.6637C1.64701 10.6637 2.09473 11.1114 2.09473 11.6637V13.3369C2.09473 17.7021 5.63338 21.2407 9.99854 21.2407C14.3637 21.2407 17.9023 17.7021 17.9023 13.3369V11.6637C17.9023 11.1114 18.3501 10.6637 18.9023 10.6637C19.4546 10.6637 19.9023 11.1114 19.9023 11.6637V13.3369C19.9023 18.4693 15.9984 22.6898 10.998 23.1909V25.5144H12.5801C13.1324 25.5144 13.5801 25.9621 13.5801 26.5144C13.5801 27.0667 13.1324 27.5144 12.5801 27.5144H9.99805H7.41602C6.86373 27.5144 6.41602 27.0667 6.41602 26.5144C6.41602 25.9621 6.86373 25.5144 7.41602 25.5144H8.99805V23.1908C3.99818 22.6892 0.0947266 18.4689 0.0947266 13.3369V11.6637C0.0947266 11.1114 0.542442 10.6637 1.09473 10.6637Z" />
+                    </svg>
+
+                </div>
+                <span class="toggle-label">Toggle microphone</span>
+            </label>
+            <label class="toggle">
+                <input id="toggleTranscript" class="toggle-checkbox" type="checkbox" checked>
+                <div class="toggle-switch">
+                    <svg width="100%" viewBox="0 0 25 25" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M4.62326 0.273943H20.3733C20.9154 0.272359 21.4525 0.377974 21.9537 0.584714C22.4549 0.791453 22.9102 1.09524 23.2936 1.4786C23.677 1.86195 23.9807 2.31732 24.1875 2.8185C24.3942 3.31969 24.4998 3.8568 24.4983 4.39894C24.4983 5.78294 24.0223 7.19294 23.3703 8.55894C22.7183 9.92394 21.8553 11.3159 21.0183 12.6629L21.0103 12.6759C20.1613 14.0439 19.3413 15.3669 18.7303 16.6459C18.1163 17.9289 17.7483 19.0959 17.7483 20.1489C17.7483 20.6025 17.8658 21.0482 18.0894 21.4428C18.3129 21.8374 18.6349 22.1673 19.0239 22.4004C19.4129 22.6336 19.8557 22.7619 20.3091 22.773C20.7625 22.7841 21.211 22.6775 21.6109 22.4637C22.0109 22.2499 22.3486 21.9361 22.5912 21.5529C22.8338 21.1697 22.9729 20.7302 22.9951 20.2772C23.0173 19.8243 22.9218 19.3733 22.7178 18.9682C22.5138 18.5631 22.2084 18.2178 21.8313 17.9659C21.6659 17.8553 21.5512 17.6836 21.5125 17.4885C21.4738 17.2933 21.5142 17.0908 21.6248 16.9254C21.7353 16.7601 21.9071 16.6454 22.1022 16.6067C22.2974 16.568 22.4999 16.6083 22.6653 16.7189C23.4012 17.2106 23.9595 17.9259 24.2576 18.7592C24.5558 19.5925 24.5781 20.4996 24.3212 21.3465C24.0642 22.1934 23.5417 22.9352 22.8308 23.4624C22.1199 23.9895 21.2583 24.2741 20.3733 24.2739H4.99826C3.90424 24.2739 2.85503 23.8393 2.08144 23.0658C1.30785 22.2922 0.873256 21.243 0.873256 20.1489C0.873256 17.9149 2.13126 15.4929 3.46326 13.2469C3.81126 12.6609 4.16526 12.0849 4.51326 11.5189C5.31326 10.2149 6.08026 8.96594 6.65726 7.78094H3.88826C3.06526 7.78094 2.00226 7.58794 1.32126 6.74594C0.780396 6.08421 0.489114 5.25354 0.498256 4.39894C0.498256 3.30493 0.932853 2.25572 1.70644 1.48213C2.48003 0.70854 3.52924 0.273943 4.62326 0.273943V0.273943ZM1.99826 4.39894C1.99826 3.70275 2.27482 3.03507 2.7671 2.54279C3.25938 2.05051 3.92706 1.77394 4.62326 1.77394H17.1913C16.5804 2.51219 16.2468 3.44074 16.2483 4.39894C16.2483 5.12194 16.4333 5.74794 16.7473 6.28094H3.88726C3.22526 6.28094 2.73926 6.11494 2.48526 5.80194C2.16127 5.40706 1.98861 4.90964 1.99826 4.39894V4.39894ZM16.2483 20.1489C16.2483 21.1459 16.6023 22.0609 17.1913 22.7739H4.99826C4.30206 22.7739 3.63438 22.4974 3.1421 22.0051C2.64982 21.5128 2.37326 20.8451 2.37326 20.1489C2.37326 18.3829 3.39826 16.2989 4.75326 14.0119C5.06726 13.4829 5.39926 12.9439 5.73326 12.3999C6.68626 10.8499 7.66026 9.26394 8.31026 7.78094H18.4983C18.659 7.78082 18.8155 7.72904 18.9446 7.63325C19.0737 7.53746 19.1686 7.40272 19.2153 7.2489C19.262 7.09508 19.2581 6.93032 19.2041 6.7789C19.15 6.62749 19.0488 6.49745 18.9153 6.40794C18.1693 5.90794 17.7483 5.26394 17.7483 4.39894C17.7483 3.70275 18.0248 3.03507 18.5171 2.54279C19.0094 2.05051 19.6771 1.77394 20.3733 1.77394C20.7184 1.77235 21.0605 1.83917 21.3797 1.97052C21.6989 2.10188 21.9889 2.29517 22.233 2.53925C22.477 2.78332 22.6703 3.07333 22.8017 3.39252C22.933 3.71172 22.9998 4.05378 22.9983 4.39894C22.9983 5.45594 22.6303 6.62794 22.0163 7.91294C21.4053 9.19294 20.5853 10.5179 19.7363 11.8849L19.7193 11.9129C18.8853 13.2559 18.0253 14.6409 17.3763 15.9989C16.7243 17.3629 16.2483 18.7689 16.2483 20.1489Z" />
+                    </svg>
+
+                </div>
+                <span class="toggle-label">Toggle transcript</span>
+            </label>
+            <label class="toggle">
+                <input id="toggleSpeaker" class="toggle-checkbox" type="checkbox" checked>
+                <div class="toggle-switch">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="100%" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-speaker">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <circle cx="12" cy="14" r="4"></circle>
+                        <line x1="12" y1="6" x2="12.01" y2="6"></line>
+                    </svg>
+
+                </div>
+                <span class="toggle-label">Toggle speaker</span>
+            </label>
+        </div>
+
+        <div class="chatInputPanel">
+            <input type="text" id="chatInput" name="chatInput" placeholder="Try typing 'Open Command Palette'"
+                class="chatInput">
+        </div>
+    </div>
+
+
+    <script>
+        const chatInput = document.getElementById('chatInput');
+        const chatContent = document.getElementById('chatContent');
+        const vscode = acquireVsCodeApi();
+        const chatState = document.getElementById('chatState');
+        const dialogOptions = document.getElementById('dialogOptions');
+        const wrapperElement = document.querySelector(".indicator-wrapper");
+        const toggleMicrophone = document.getElementById("toggleMicrophone");
+        const toggleTranscript = document.getElementById("toggleTranscript");
+        const toggleSpeaker = document.getElementById("toggleSpeaker");
+        let ghUserName = 'You';
+
+        // a map to hold feedback buttons to the feedback text
+        const feedbackMap = new Map();
+
+
+        function toggleElement(element) {
+            var msg;
+            if (element === "mic") 
+                msg = toggleMicrophone.checked ? 'Resume listening' : 'Pause listening'; 
+            else if (element === "transcript")
+                msg = toggleTranscript.checked ? 'Start live transcription' : 'Stop live transcription';
+            else if (element === "speaker")
+                msg = toggleSpeaker.checked ?  'Resume talking' : 'Pause talking';
+            
+            chatHtml = chatContent.innerHTML;
+            chatHtml = chatHtml + buildChatMessageHtml(msg, ghUserName);
+            chatContent.innerHTML = chatHtml;
+            vscode.postMessage({
+                type: 'chat',
+                text: msg
+            });
+        }
+
+        toggleMicrophone.addEventListener("click", () => toggleElement('mic'));
+        toggleTranscript.addEventListener("click", () => toggleElement('transcript'));
+        toggleSpeaker.addEventListener("click", () => toggleElement('speaker'));
+
+        chatState.innerHTML = "Copilot Voice is ready.";
+        // Chat State:
+        const chatLoading = "loading";
+        const chatWaiting = "waiting";
+        const chatThinking = "thinking";
+        const chatListening = "listening";
+        const chatError = "error";
+
+        let prevChatStateClass = chatLoading;
+
+        function handleChatState(state, payload) {
+            let currentChatStateClass = chatLoading;
+            switch (state) {
+                case 'STARTING_UP':
+                    currentChatStateClass = chatLoading;
+                    break;
+                case 'ONLINE':
+                    currentChatStateClass = chatWaiting;
+                    break;
+                case 'LISTENING':
+                    currentChatStateClass = chatListening;
+                    break;
+                case 'PROCESSING':
+                    currentChatStateClass = chatThinking;
+                    break;
+                case 'SHUTTING_DOWN':
+                    currentChatStateClass = chatError;
+                    break;
+                case 'OFFLINE':
+                    currentChatStateClass = chatLoading;
+                    break;
+            }
+
+            if (payload) {
+                chatState.innerHTML = payload;
+            }
+            wrapperElement.classList.remove(prevChatStateClass);
+            wrapperElement.classList.add(currentChatStateClass);
+            prevChatStateClass = currentChatStateClass;
+        }
+
+        function handleActiveModeState(isActive) {
+            if (isActive) {
+                wrapperElement.classList.add("active-mode");
+            } else {
+                wrapperElement.classList.remove("active-mode");
+            }
+        }
+
+        function handleTranscriptionState(value) {
+            switch (value) {
+                case 'ENABLED':
+                    toggleTranscript.checked = true;
+                    break;
+                case 'DISABLED':
+                    toggleTranscript.checked = false;
+                    break;
+            }
+        }
+
+        function handleSpeechSynthesisState(value) {
+            switch (value) {
+                case 'ACTIVE':
+                    toggleSpeaker.checked = true;
+                    break;
+                case 'PAUSED':
+                    toggleSpeaker.checked = false;
+                    break;
+            }
+        }
+
+        function handleSpeechRecognitionState(value) {
+            switch (value) {
+                case 'ACTIVE':
+                    toggleMicrophone.checked = true;
+                    break;
+                case 'PAUSED':
+                    toggleMicrophone.checked = false;
+                    break;
+            }
+        }
+
+        function clickOption(option) {
+            chatHtml = chatContent.innerHTML;
+            chatHtml = chatHtml + buildChatMessageHtml(option, ghUserName);
+            chatContent.innerHTML = chatHtml;
+            vscode.postMessage({
+                type: 'chat',
+                text: option
+            });
+            chatInput.value = '';
+        }
+        chatInput.addEventListener("keyup", function (event) {
+            if (event.keyCode === 13 && chatInput.value !== '') {
+                event.preventDefault();
+                let chatHtml = chatContent.innerHTML;
+                chatHtml =  chatHtml + buildChatMessageHtml(chatInput.value, ghUserName);
+                chatContent.innerHTML = chatHtml;
+                vscode.postMessage({
+                    type: 'chat',
+                    text: chatInput.value
+                });
+                chatInput.value = '';
+            }
+        });
+        
+        // A method to build the HTML for a chat message including the feedback buttons
+        function buildChatMessageHtml(message, userName) {
+            let messageCssClass = 'user';
+            let userNameCssClass = 'username';
+            if (userName === 'Copilot') {
+                messageCssClass = 'copilot';
+                userNameCssClass = 'copilotname';
+            }
+            
+            let feedbackId = Math.floor(Math.random() * 1000000000);
+            // add the feedback buttons to the map
+            feedbackMap.set(feedbackId, '');
+            let messageHtml = `
+            <div class="message ${messageCssClass}">
+                ${message}
+                <div id="${feedbackId}" class="feedback">
+                    <button class="feedbackButton" id="${feedbackId}-love" onclick="sendFeedback('${feedbackId}', '❤️', '${userName}')">❤️</button>
+                    <button class="feedbackButton" id="${feedbackId}-yes" onclick="sendFeedback('${feedbackId}', '👍', '${userName}')">👍</button>
+                    <button class="feedbackButton" id="${feedbackId}-no" onclick="sendFeedback('${feedbackId}', '👎', '${userName}')">👎</button>
+                </div>
+            </div>
+            <br>
+            <div id="${feedbackId}-status" class="${userNameCssClass}">
+                ${userName}
+            </div>
+            <br>`;
+            return messageHtml;
+        }
+
+        // Handle the click event on the feedback ❤️/👍/👎
+        function sendFeedback(elementId, feedback, user) {
+            const statusDiv = document.getElementById(elementId + '-status');
+            const loveButton = document.getElementById(elementId + '-love');
+            const yesButton = document.getElementById(elementId + '-yes');
+            const noButton = document.getElementById(elementId + '-no');
+            // chatMessageType ends up in the telemetry.
+            // "response" = chat message is from the extension, "request" = chat message is from the user
+            const chatMessageType = user==='Copilot' ? 'response' : 'request';
+            switch (feedback) {
+                case '❤️':
+                    loveButton.style.opacity = 1;
+                    yesButton.style.opacity = 0.5;
+                    noButton.style.opacity = 0.5;
+                    break;
+                case '👍':
+                    loveButton.style.opacity = 0.5;
+                    yesButton.style.opacity = 1;
+                    noButton.style.opacity = 0.5;
+                    break;
+                case '👎':
+                    loveButton.style.opacity = 0.5;
+                    yesButton.style.opacity = 0.5;
+                    noButton.style.opacity = 1;
+                    break;
+            }
+
+            feedbackMap.set(elementId, feedback);
+            // If status div ends in thumbs up/down, remove it
+            if (statusDiv.innerHTML.endsWith('👍') || statusDiv.innerHTML.endsWith('👎') || statusDiv.innerHTML.endsWith('❤️')) {
+                statusDiv.innerHTML = statusDiv.innerHTML.substring(0, statusDiv.innerHTML.length - 2).trim();
+            }
+            statusDiv.innerHTML = statusDiv.innerHTML + ' ' + feedback;
+            // focus the input box
+            chatInput.focus();
+
+            vscode.postMessage({
+                type: 'feedback',
+                chatMessageType,
+                feedback,
+            });
+        }
+
+        window.addEventListener('focus', function () {
+            chatInput.focus();
+        });
+
+        window.addEventListener('message', event => {
+            const message = event.data; // The JSON data our extension sent
+            if (message.type === 'state') {
+                handleChatState(message.state, message.payload);
+            } else if (message.type === 'active_mode') {
+                handleActiveModeState(message.isActive);
+            } else if (message.type === 'transcription') {
+                handleTranscriptionState(message.value);
+            } else if (message.type === 'speech_synthesis') {
+                handleSpeechSynthesisState(message.value);
+            } else if (message.type === 'speech_recognition') {
+                handleSpeechRecognitionState(message.value);
+            } else if(message.type === 'clear_chat_history') {
+                chatContent.innerHTML = '';
+            } else if(message.type === 'user_name') {
+                ghUserName = message.value;
+            } else if (message.type === 'suggestions') {
+                var suggestions = [];
+                for (var i = 0; i < message.suggestions.length; i++) {
+                    var option = message.suggestions[i];
+                    suggestions.push('<a href="#" onclick="javascript:clickOption(\'' + option + '\');">' +
+                        option + '</a>');
+                }
+                dialogOptions.innerHTML = suggestions.join('&nbsp;|&nbsp;');
+
+            } else {
+                if (!message.text) {
+                    // don't show empty messages
+                    return
+                }
+                const isAck = message.text === "ack" && message.user === "Copilot"
+                if (isAck) {
+                    const userMessages = document.querySelectorAll(".chatPanel .username")
+                    const lastUserMessage = userMessages[userMessages.length - 1]
+                    if (!lastUserMessage) return;
+                    lastUserMessage.classList.add("ack");
+
+                    chatContent.scrollTop = chatContent.scrollHeight;
+                    return;
+                }
+
+                text = message.text;
+                html = message.html;
+                chatHtml = chatContent.innerHTML;
+                
+                if (message.user === 'Copilot') {
+                    chatHtml = chatHtml + buildChatMessageHtml(html, message.user);
+                } else {
+                    chatHtml = chatHtml + buildChatMessageHtml(text, message.user);
+                }
+
+                chatContent.innerHTML = chatHtml;
+                chatContent.scrollTop = chatContent.scrollHeight;
+            }
+        });
+        // Default Starting Up State
+        handleChatState('STARTING_UP', 'Copilot Voice is starting up ...');
+        // Reset the chat message state and
+        // pull the state from the extension
+        chatContent.innerHTML = '';
+        vscode.postMessage({
+            type: 'startup',
+            text: ''
+        });
+    </script>
+</body>
+
+</html>

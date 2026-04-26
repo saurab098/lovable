@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+	<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011" xmlns:d="http://schemas.microsoft.com/developer/vsx-schema-design/2011">
+		<Metadata>
+			<Identity Language="en-US" Id="heygithub" Version="0.21.1441" Publisher="GitHub" />
+			<DisplayName>GitHub Copilot Voice</DisplayName>
+			<Description xml:space="preserve">A voice assistant for VS Code</Description>
+			<Tags></Tags>
+			<Categories>Other</Categories>
+			<GalleryFlags>Public Preview</GalleryFlags>
+			<Badges><Badge Link="https://githubnext.com/projects/copilot-voice/" ImgUri="https://img.shields.io/badge/Copilot%20Voice-Subscription%20Required-orange" Description="Sign up for the GitHub Copilot Voice waitlist" /></Badges>
+			<Properties>
+				<Property Id="Microsoft.VisualStudio.Code.Engine" Value="^1.69.0" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="" />
+				<Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="workspace" />
+				<Property Id="Microsoft.VisualStudio.Code.LocalizedLanguages" Value="" />
+				
+				
+				
+				
+				<Property Id="Microsoft.VisualStudio.Services.Links.Learn" Value="https://githubnext.com/projects/copilot-voice/" />
+				
+				
+				<Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
+				<Property Id="Microsoft.VisualStudio.Services.Content.Pricing" Value="Trial"/>
+
+				
+				
+			</Properties>
+			
+			<Icon>extension/images/copilot_voice.png</Icon>
+		</Metadata>
+		<Installation>
+			<InstallationTarget Id="Microsoft.VisualStudio.Code"/>
+		</Installation>
+		<Dependencies/>
+		<Assets>
+			<Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
+			<Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
+<Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/images/copilot_voice.png" Addressable="true" />
+		</Assets>
+	</PackageManifest>

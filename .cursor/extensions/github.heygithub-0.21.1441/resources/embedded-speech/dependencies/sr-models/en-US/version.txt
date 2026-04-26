@@ -1,0 +1,2 @@
+8.1.35822942
+/subscriptions/b394e68d-7472-42fd-bb1c-d73cb7f4fd3c/resourceGroups/cody-non-prod/providers/Microsoft.CognitiveServices/accounts/cody-keyword

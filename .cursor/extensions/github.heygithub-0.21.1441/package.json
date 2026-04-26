@@ -1,0 +1,211 @@
+{
+	"name": "heygithub",
+	"displayName": "GitHub Copilot Voice",
+	"description": "A voice assistant for VS Code",
+	"publisher": "GitHub",
+	"homepage": "https://githubnext.com/projects/copilot-voice/",
+	"preview": true,
+	"pricing": "Trial",
+	"icon": "images/copilot_voice.png",
+	"version": "0.21.1441",
+	"build": "1441",
+	"buildType": "prod",
+	"engines": {
+		"vscode": "^1.69.0"
+	},
+	"categories": [
+		"Other"
+	],
+	"badges": [
+		{
+			"url": "https://img.shields.io/badge/Copilot%20Voice-Subscription%20Required-orange",
+			"href": "https://githubnext.com/projects/copilot-voice/",
+			"description": "Sign up for the GitHub Copilot Voice waitlist"
+		}
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"main": "./dist/extension.js",
+	"contributes": {
+		"configuration": [
+			{
+				"title": "GitHub Copilot Voice",
+				"properties": {
+					"githubcopilotvoice.cancelWord": {
+						"type": "string",
+						"title": "Cancel Word",
+						"default": "nope",
+						"description": "GitHub Copilot Voice's cancel word. If you say this word at the end of an utterance, GitHub Copilot Voice will discard that utterance."
+					},
+					"githubcopilotvoice.speechRate": {
+						"type": "number",
+						"title": "Speech Rate",
+						"default": 100,
+						"description": "GitHub Copilot Voice's speaking rate (range 1%-200%), with 100% being the standard speaking rate."
+					}
+				}
+			},
+			{
+				"title": "STT Silence Timeout",
+				"order": 2,
+				"properties": {
+					"githubcopilotvoice.stt.silence.timeout": {
+						"type": "string",
+						"title": "STT Silence Timeout",
+						"default": "1250",
+						"description": "The amount of time (in milliseconds) to wait for STT to mark end of utterance.",
+						"enum": [
+							"500",
+							"750",
+							"1000",
+							"1250",
+							"1500",
+							"1750",
+							"2000"
+						]
+					}
+				}
+			},
+			{
+				"title": "Custom commands",
+				"order": 3,
+				"properties": {
+					"githubcopilotvoice.extensions.customCommands": {
+						"type": "array",
+						"title": "Custom Commands",
+						"items": {
+							"type": "object",
+							"title": "Custom Command",
+							"properties": {
+								"Utterance": {
+									"type": "string",
+									"description": "Utterance"
+								},
+								"Command": {
+									"type": "string",
+									"description": "VSCode command that will be executed"
+								}
+							}
+						}
+					}
+				}
+			}
+		],
+		"commands": [
+			{
+				"command": "githubcopilotvoice.toggle",
+				"title": "Toggle",
+				"category": "GitHub Copilot Voice"
+			},
+			{
+				"command": "githubcopilotvoice.generatePerformanceLog",
+				"title": "Generate Performance Log (Debug)",
+				"category": "GitHub Copilot Voice"
+			},
+			{
+				"command": "githubcopilotvoice.stopActiveSynth",
+				"title": "Stop Active Speech Synthesis",
+				"category": "GitHub Copilot Voice"
+			}
+		],
+		"viewsContainers": {
+			"panel": [
+				{
+					"id": "github-chat-container",
+					"title": "Copilot Voice",
+					"icon": "images/head.svg"
+				}
+			]
+		},
+		"views": {
+			"github-chat-container": [
+				{
+					"type": "webview",
+					"id": "agent-chat-panel",
+					"name": "Copilot Voice"
+				}
+			]
+		}
+	},
+	"scripts": {
+		"vscode:prepublish": "node ./build.js prepublish",
+		"watch": "tsc -watch -p ./",
+		"pretest": "npm run esbuild && npm run test-compile && npm run lint",
+		"lint": "eslint src --ext ts --fix",
+		"format": "node ./src/tools/format && npx prettier --write . '!**/*.{json}'",
+		"test": "node ./dist/test/runTest.js",
+		"train:intent": "node ./src/train_intent_model/train.js",
+		"esbuild": "node ./build.js",
+		"esbuild-watch": "node ./build.js watch",
+		"visualize": "esbuild-visualizer --metadata ./meta.json --exclude *.png",
+		"format-utterances": "node ./src/tools/format",
+		"test-compile": "tsc -p ./",
+		"chatMode:eval": "ts-node src/test/eval/chatMode.ts"
+	},
+	"devDependencies": {
+		"@github/prettier-config": "^0.0.4",
+		"@types/bent": "^7.3.2",
+		"@types/diff-match-patch": "^1.0.32",
+		"@types/glob": "^7.2.0",
+		"@types/marked": "^4.0.8",
+		"@types/mocha": "^9.1.0",
+		"@types/node": "14.x",
+		"@types/remove-markdown": "^0.3.1",
+		"@types/sound-play": "^1.1.0",
+		"@types/tunnel": "^0.0.3",
+		"@types/uuid": "^8.3.4",
+		"@types/vscode": "^1.69.0",
+		"@types/wav": "^1.0.1",
+		"@typescript-eslint/eslint-plugin": "^5.16.0",
+		"@typescript-eslint/parser": "^5.16.0",
+		"@vscode/test-electron": "^2.1.3",
+		"eol": "^0.9.1",
+		"esbuild": "^0.14.0",
+		"esbuild-plugin-copy": "^1.3.0",
+		"esbuild-visualizer": "^0.3.1",
+		"eslint": "^8.11.0",
+		"glob": "^7.2.0",
+		"mocha": "^9.2.2",
+		"prettier": "2.7.1",
+		"typescript": "^4.5.5",
+		"vsce": "^2.14.0"
+	},
+	"dependencies": {
+		"@adobe/helix-fetch": "github:bmuskalla/helix-fetch#4e33e47bf6e64b637d5d713558fde504bf71c947",
+		"@github/copilot-promptlib": "./github-copilot-promptlib-0.2.17.tgz",
+		"@nlpjs/basic": "^4.26.1",
+		"@vscode/vscode-languagedetection": "^1.0.21",
+		"ajv": "^8.11.0",
+		"axios": "^0.27.2",
+		"diff-match-patch": "^1.0.5",
+		"diff-match-patch-line-and-word": "^0.1.3",
+		"fuse.js": "^6.6.2",
+		"marked": "^4.2.12",
+		"node-nlp": "^4.26.1",
+		"open": "^8.4.0",
+		"prompt-engine": "^0.0.31",
+		"query-string": "^7.1.1",
+		"remove-markdown": "^0.5.0",
+		"socket-ipc": "^4.0.2",
+		"sound-play": "github:githubnext/sound-play#9b10cf52a972c1c5f8a504f83a4578d206103277",
+		"string-similarity": "^4.0.4",
+		"tunnel": "^0.0.6",
+		"uuid": "^8.3.2",
+		"vscode-extension-telemetry": "^0.1.6",
+		"vscode-languageserver-textdocument": "~1.0.2",
+		"vscode-uri": "^3.0.2"
+	},
+	"__metadata": {
+		"id": "0a5e1fac-76b1-4804-bf84-40867d9b5ce2",
+		"publisherId": "7c1c19cd-78eb-4dfb-8999-99caf7679002",
+		"publisherDisplayName": "GitHub",
+		"targetPlatform": "undefined",
+		"updated": false,
+		"isPreReleaseVersion": false,
+		"hasPreReleaseVersion": false,
+		"installedTimestamp": 1708311876516,
+		"pinned": false,
+		"size": 351931481
+	}
+}
